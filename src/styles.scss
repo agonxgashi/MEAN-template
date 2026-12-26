@@ -1,0 +1,27 @@
+/* You can add global styles to this file, and also import other style files */
+:root {
+  color-scheme: light dark;
+  --background: light-dark(#ffffff, #141a21);
+  --surface: light-dark(#f1f4f7, #202933);
+  --text: light-dark(#1d2733, #eef2f6);
+  --text-soft: light-dark(#566373, #a7b3c0);
+  --link: light-dark(#b01f40, #ff8fa5);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--text);
+  font: 1.0625rem/1.6 system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+a {
+  color: var(--link);
+}
+
+code,
+pre {
+  font-family: ui-monospace, 'Cascadia Code', Consolas, Menlo, monospace;
+  font-size: 0.9375rem;
+  overflow-wrap: anywhere;
+}

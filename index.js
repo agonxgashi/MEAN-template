@@ -10,56 +10,58 @@ const mongoose = require('mongoose')
 // • Creating Express instance. Later we will use this to declare routes
 const app = express()
 
-// • Declare variables
-const MONGO_DB = 'mongodb://127.0.0.1/MEAN-Template-app'
-const PORT = 3000
+// • Declare variables. Defaults work out of the box, but you can override them
+// with environment variables. Replace `MEAN-Template-app` with your database's
+// name.
+const MONGO_DB = process.env.MONGO_DB || 'mongodb://127.0.0.1/MEAN-Template-app'
+const PORT = process.env.PORT || 3000
 
+// • `/dist/browser` is where `ng build` puts our front-end. You can change that
+// on `angular.json` config file but don't forget to change below line too or
+// server will not be able to locate our front-end part of application.
+const CLIENT_DIR = path.join(__dirname, 'dist/browser')
+app.use(express.static(CLIENT_DIR))
 
-try {
+// • Parse JSON request bodies, so we can read them from `req.body`
+app.use(express.json())
 
-  // • Connect to MongoDB database. Please be sure you have started MongoDB
-  // services before running application and replace `MEAN-Template-app` with your
-  // database's name.
-  mongoose.connect(MONGO_DB)
-    .catch(() => { console.log('Could not connect to mongodb'); })
+// • This is a special method called `middleware`. Every request will be
+// executed on each request. If you want to exclude a specific route to make it
+// not enter on this middleware, simply declare that route before this function
+app.use((req, res, next) => {
+  // • Implement your logic here.
+  console.log(new Date().toISOString(), req.method, req.url)
+  next()
+})
 
-  // • `/dist` is default file output of ng build command. You can change
-  // that on `angular-cli.json` config file but don't forget to change below line
-  // too or server will not be able to locate our front-end part of application.
-  app.use(express.static(path.join(__dirname, 'dist')))
+// • We call use() on the Express application to add the Router to handle path,
+// specifying an URL path on first parameter '/api/example'.
+app.use('/api/example', require('./server/routes/example-route'))
 
-  // • This is a special method called `middleware`. Every request will be
-  // executed on each request. If you want to exclude a specific route to make it
-  // not enter on this middleware, simply declare that route before this function
-  app.use('/', function (req, res, next) {
-    // • Implement your logic here.
-    console.log('Time:', Date.now())
-    next()
+// • Every other route that starts with `api/` but not declared above will
+// return `not-found` status. Apply your `not-found` format here.
+app.use('/api', (req, res) => {
+  res.status(404).json({
+    message: 'Endpoint not found',
+    type: 'Not Found',
+    status: 404
   })
+})
 
-  // • We call use() on the Express application to add the Router to handle path,
-  // specifying an URL path on first parameter '/api/example'.
-  app.use('/api/example', require('./server/routes/example-route'))
+// • Every other route not declared above will redirect us to Angular view
+// called `index.html`. Be sure you have builded and created output files from
+// angular app.
+app.get('/{*path}', (req, res) => {
+  res.sendFile(path.join(CLIENT_DIR, 'index.html'))
+})
 
-  // • Every other route that starts with `api/` but not declared above will
-  // return `not-found` status. Apply your `not-found` format here.
-  app.get('/api/*', (req, res) => {
-    res.send({
-      message: 'Endpoint not found',
-      type: 'error'
+// • Connect to MongoDB database, then start listening for requests. If MongoDB
+// is not running the application still starts, but the API can't return data.
+mongoose.connect(MONGO_DB, { serverSelectionTimeoutMS: 1000 })
+  .catch((error) => console.log('Could not connect to mongodb:', error.message))
+  .then(() => {
+    app.listen(PORT, (error) => {
+      if (error) { throw error }
+      console.log(`Application started successfully: http://localhost:${PORT}`)
     })
   })
-
-  // • Every other route not declared above will redirect us to Angular view
-  // called `index.html`. Be sure you have builded and created output files from
-  // angular app.
-  app.get('*', (req, res) => {
-    console.log(req.url)
-    res.sendFile(path.join(__dirname, 'dist/index.html'))
-  })
-
-  // • Start listening on port {{PORT}} for requests.
-  app.listen(PORT, () => console.log(`Application started successfully on port: ${PORT}!`))
-} catch (error) {
-  console.log(error)
-}

@@ -28,8 +28,6 @@ framework that provides a robust set of features for web and mobile applications
 + **mongoose**: *Mongoose provides a straight-forward, schema-based solution to
 model your application data. It includes built-in type casting, validation,
 query building, business logic hooks and more, out of the box.*
-+ **path**: *The path module provides utilities for working with file and
-directory paths.*
 
 
 ### Folder structure
@@ -45,14 +43,15 @@ directory paths.*
 ### Usage
 
 + Prerequisites
-    + **[Node.js & npm](https://nodejs.org/en/download/)**: *Please be sure you have installed Node.js and npm module on your computer before running the application*
+    + **[Node.js & npm](https://nodejs.org/en/download/)**: *Node.js 24.15 or newer (26 LTS works too). npm comes with it.*
     + **[MongoDB](https://www.mongodb.com/download-center)**: *Download & Install MongoDB, and make sure it's running on the default port (27017).*
-    + **[AngularCLI](https://cli.angular.io/)**: *Is used to build front-end application.*
 + Be sure you have started MongoDB service before running the application
 + Navigate on project folder
-+ Run ```ng build``` to generate Angular necessary files. Output files are by default created on ```/dist``` subfolder
-+ Now run ```node index.js``` This is the last step and if everything goes right, the server will start listening for requests
++ Run ```npm install``` to download the packages (only needed the first time)
++ Run ```npm start``` to build the Angular app and start the server. Built files are created on ```/dist``` subfolder
 + You can open your browser and navigate to localhost:3000 to see if the application works
+
+To use another database or port, set the ```MONGO_DB``` or ```PORT``` environment variable before running ```npm start```.
 
 ___
 

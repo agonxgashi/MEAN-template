@@ -4,7 +4,8 @@
   "description": "A MEAN Stack (Mongo, Express, Angular, Node) simple application template",
   "main": "index.js",
   "scripts": {
-    "start": "ng build && node index.js",
+    "start": "npm run build && node index.js",
+    "build": "ng build",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "repository": {
@@ -26,30 +27,24 @@
     "url": "https://github.com/agonxgashi/MEAN-template/issues"
   },
   "homepage": "https://github.com/agonxgashi/MEAN-template#readme",
+  "engines": {
+    "node": "^22.22.3 || ^24.15.0 || >=26.0.0"
+  },
   "dependencies": {
-    "@angular/animations": "~19.2.4",
-    "@angular/common": "~19.2.4",
-    "@angular/compiler": "~19.2.4",
-    "@angular/core": "~19.2.4",
-    "@angular/forms": "~19.2.4",
-    "@angular/platform-browser": "~19.2.4",
-    "@angular/platform-browser-dynamic": "~19.2.4",
-    "@angular/router": "~19.2.4",
-    "express": "^4.18.2",
-    "mongoose": "^7.0.0",
-    "path": "^0.12.7",
-    "rxjs": "~6.5.4",
-    "tslib": "^2.0.0",
-    "zone.js": "~0.15.0"
+    "@angular/common": "^22.3.0",
+    "@angular/compiler": "^22.3.0",
+    "@angular/core": "^22.3.0",
+    "@angular/platform-browser": "^22.3.0",
+    "@angular/router": "^22.3.0",
+    "express": "^5.3.0",
+    "mongoose": "^9.13.6",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.9.1"
   },
   "devDependencies": {
-    "@angular/build": "^19.2.5",
-    "@angular/cli": "~19.2.5",
-    "@angular/compiler-cli": "~19.2.4",
-    "@angular/language-service": "~19.2.4",
-    "@types/node": "^12.11.1",
-    "ts-node": "~7.0.0",
-    "tslint": "~6.1.0",
-    "typescript": "~5.5.4"
+    "@angular/build": "^22.3.0",
+    "@angular/cli": "^22.3.0",
+    "@angular/compiler-cli": "^22.3.0",
+    "typescript": "~6.0.0"
   }
 }

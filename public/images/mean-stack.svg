@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="10 0 470 404">
+  <style>
+    text { font-family: system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif }
+    .letter { font-size: 32px; font-weight: 800; fill: #fff; text-anchor: middle }
+    .name { font-size: 20px; font-weight: 700; fill: #1d2733 }
+    .role { font-size: 16px; fill: #566373 }
+    .line { stroke: #a9b4c0; stroke-width: 2 }
+    @media (prefers-color-scheme: dark) {
+      .name { fill: #eef2f6 }
+      .role { fill: #a7b3c0 }
+      .line { stroke: #56636f }
+    }
+  </style>
+  <g>
+    <path fill="#7fbf4d" d="M140 232L260 292L140 352L20 292Z"/>
+    <path fill="#5b9a2f" d="M20 292L140 352V392L20 332Z"/>
+    <path fill="#447822" d="M260 292L140 352V392L260 332Z"/>
+    <text class="letter" transform="matrix(1 .5 0 1 80 353)">N</text>
+    <path class="line" d="M268 312h26"/>
+    <text class="name" x="304" y="310">Node.js</text>
+    <text class="role" x="304" y="331">runs the server</text>
+  </g>
+  <g>
+    <path fill="#ee4b6a" d="M140 158L260 218L140 278L20 218Z"/>
+    <path fill="#c42a4b" d="M20 218L140 278V318L20 258Z"/>
+    <path fill="#9a1c39" d="M260 218L140 278V318L260 258Z"/>
+    <text class="letter" transform="matrix(1 .5 0 1 80 279)">A</text>
+    <path class="line" d="M268 238h26"/>
+    <text class="name" x="304" y="236">Angular</text>
+    <text class="role" x="304" y="257">draws the page</text>
+  </g>
+  <g>
+    <path fill="#f2b544" d="M140 84L260 144L140 204L20 144Z"/>
+    <path fill="#cf8f1f" d="M20 144L140 204V244L20 184Z"/>
+    <path fill="#a87013" d="M260 144L140 204V244L260 184Z"/>
+    <text class="letter" transform="matrix(1 .5 0 1 80 205)">E</text>
+    <path class="line" d="M268 164h26"/>
+    <text class="name" x="304" y="162">Express</text>
+    <text class="role" x="304" y="183">handles the requests</text>
+  </g>
+  <g>
+    <path fill="#1f9d63" d="M140 10L260 70L140 130L20 70Z"/>
+    <path fill="#14744a" d="M20 70L140 130V170L20 110Z"/>
+    <path fill="#0f5a3a" d="M260 70L140 130V170L260 110Z"/>
+    <text class="letter" transform="matrix(1 .5 0 1 80 131)">M</text>
+    <path class="line" d="M268 90h26"/>
+    <text class="name" x="304" y="88">MongoDB</text>
+    <text class="role" x="304" y="109">stores the data</text>
+  </g>
+</svg>

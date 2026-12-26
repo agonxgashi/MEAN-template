@@ -1,10 +1,49 @@
-<div style="text-align:center; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;" class="content">
-  <img width="400" alt="Angular Logo" src="assets/images/mean_stack_banner.png">
-  <span style="display: block"> {{ note }} </span>
-  <br>
-  <small>Github repository: <a href="https://github.com/agonxgashi/MEAN-template">agonxgashi/MEAN-template</a>  </small>
-  <br>
-  <small> ©{{ currentDate }} </small>
+<main>
+  <section class="intro">
+    <div>
+      <h1>Your MEAN app is running</h1>
+      <p>
+        Express served this page and Angular drew it. To make it your own, start with
+        <code>src/app/app.component.html</code>.
+      </p>
+    </div>
+    <img
+      src="images/mean-stack.svg"
+      width="470"
+      height="404"
+      alt="The MEAN stack: MongoDB stores the data, Express handles the requests, Angular draws the page and Node.js runs the server"
+    >
+  </section>
 
-</div>
-<router-outlet></router-outlet>
+  <section>
+    <h2>Example endpoints</h2>
+    <p>These read and write your database, so MongoDB needs to be running.</p>
+
+    <ul class="endpoints">
+      @for (endpoint of endpoints; track endpoint.method + endpoint.path) {
+        <li>
+          <span class="method" [class.post]="endpoint.method === 'POST'">{{ endpoint.method }}</span>
+          <div>
+            @if (endpoint.method === 'GET') {
+              <a [href]="endpoint.path" target="_blank"><code>{{ endpoint.path }}</code></a>
+            } @else {
+              <code>{{ endpoint.path }}</code>
+            }
+            <p>{{ endpoint.description }}</p>
+            @if (endpoint.body) {
+              <pre>{{ endpoint.body }}</pre>
+            }
+          </div>
+        </li>
+      }
+    </ul>
+    <p>They are declared in <code>server/routes/example-route.js</code>.</p>
+  </section>
+
+  <router-outlet />
+</main>
+
+<footer>
+  <a href="https://github.com/agonxgashi/MEAN-template">agonxgashi/MEAN-template</a>
+  <span>©{{ currentYear }}</span>
+</footer>

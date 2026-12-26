@@ -37,9 +37,6 @@
 				model your application data. It includes built-in type casting, validation,
 				query building, business logic hooks and more, out of the box.</em>
 			</li>
-			<li><strong>path</strong>: <em>The path module provides utilities for working with file and
-				directory paths.</em>
-			</li>
 		</ul>
 		<h3 id="folder-structure">Folder structure</h3>
 		<ul>
@@ -59,15 +56,14 @@
 			<li>
 				Prerequisites
 				<ul>
-					<li><strong><a href="https://nodejs.org/en/download/">Node.js &amp; npm</a></strong>: <em>Please be sure you have installed Node.js and npm module on your computer before running the application</em></li>
+					<li><strong><a href="https://nodejs.org/en/download/">Node.js &amp; npm</a></strong>: <em>Node.js 24.15 or newer (26 LTS works too). npm comes with it.</em></li>
 					<li><strong><a href="https://www.mongodb.com/download-center">MongoDB</a></strong>: <em>Download &amp; Install MongoDB, and make sure it&#39;s running on the default port (27017).</em></li>
-					<li><strong><a href="https://cli.angular.io/">AngularCLI</a></strong>: <em>Is used to build front-end application.</em></li>
 				</ul>
 			</li>
 			<li>Be sure you have started MongoDB service before running the application</li>
 			<li>Navigate on project folder</li>
-			<li>Run <code>ng build</code> to generate Angular necessary files. Output files are by default created on <code>/dist</code> subfolder</li>
-			<li>Now run <code>node index.js</code> This is the last step and if everything goes right, the server will start listening for requests</li>
+			<li>Run <code>npm install</code> to download the packages (only needed the first time)</li>
+			<li>Run <code>npm start</code> to build the Angular app and start the server. Built files are created on <code>/dist</code> subfolder</li>
 			<li>You can open your browser and navigate to localhost:3000 to see the if application works</li>
 		</ul>
 
